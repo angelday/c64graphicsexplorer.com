@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C64 Graphics Explorer — View C64 graphics the authentic way</title>
+    <link rel="icon" type="image/png" href="favico.png">
+    <meta name="description"
+        content="Authentic CRT simulation and pixel inspection tool for enjoying artwork made for the Commodore 64.">
+    <link rel="canonical" href="https://c64graphicsexplorer.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="C64 Graphics Explorer">
+    <meta property="og:title" content="C64 Graphics Explorer — View C64 graphics the authentic way">
+    <meta property="og:description"
+        content="Authentic CRT simulation and pixel inspection tool for enjoying artwork made for the Commodore 64.">
+    <meta property="og:url" content="https://c64graphicsexplorer.com/">
+    <meta property="og:image" content="https://c64graphicsexplorer.com/c64ge_og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="C64 pixel art portrait with a magnified detail in C64 Graphics Explorer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="C64 Graphics Explorer — View C64 graphics the authentic way">
+    <meta name="twitter:description"
+        content="Authentic CRT simulation and pixel inspection tool for enjoying artwork made for the Commodore 64.">
+    <meta name="twitter:image" content="https://c64graphicsexplorer.com/c64ge_og.png">
+    <meta name="twitter:image:alt" content="C64 pixel art portrait with a magnified detail in C64 Graphics Explorer">
+    <link rel="stylesheet" href="styles.css?v=20261206-1">
+    <script src="link-runtime.js" defer></script>
+    <script src="changelog-theatre.js?v=20261129-1" defer></script>
+    <script src="starfield.js?v=20261202-1" defer></script>
+    <!-- The <c64-display> component draws the artwork below; deploy.sh stamps its version. -->
+    <script type="module" src="c64-display.js?v=0.3.0-903f98b"></script>
+</head>
+
+<body class="bg-neutral-950 text-neutral-100 font-sans antialiased">
+
+    <!-- Header -->
+    <header class="flex flex-col items-center px-6 py-14 sm:py-20">
+        <div class="max-w-2xl text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-16">
+                C64 Graphics Explorer
+            </h1>
+            <p class="text-lg sm:text-xl text-neutral-400 mb-12 max-w-xl mx-auto leading-relaxed">
+                Authentic CRT simulation and pixel inspection tool for enjoying artwork made for the Commodore 64.
+            </p>
+        </div>
+        <div class="mb-10 max-w-7xl w-full">
+            <img src="app_hero.png" alt="C64 Graphics Explorer app interface" class="w-full h-auto">
+        </div>
+        <div class="max-w-2xl text-center">
+            <div class="hero-actions">
+                <a href="https://apps.apple.com/app/c64-graphics-explorer/id6759177386"
+                    class="download-button inline-flex items-center justify-center gap-2 bg-white text-neutral-900 px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                    </svg>
+                    Download for macOS (free)
+                </a>
+                <button type="button"
+                    class="changelog-button inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold"
+                    aria-haspopup="dialog" aria-controls="changelog-theatre">Read the changelog</button>
+            </div>
+            <p class="text-sm text-neutral-500 mt-4">Requires macOS Sequoia 15.6+ and Apple Silicon, sample images
+                included</p>
+        </div>
+    </header>
+
+    <hr class="border-neutral-800 max-w-5xl mx-6 sm:mx-auto">
+
+
+    <!-- Featured artwork -->
+    <section class="px-6 py-10 sm:py-20">
+        <div class="max-w-5xl mx-auto">
+            <div class="max-w-2xl mx-auto space-y-4 pb-4 sm:pb-8">
+                <p class="text-neutral-400 leading-relaxed max-w-2xl mx-auto">
+                    Modern pieces often leave you wondering: <em>how the hell did they get away with these impossible
+                        limits?</em></p>
+
+            </div>
+            <!-- C64GFX's artwork 187021, drawn live at VICE's 2x, 720x544. -->
+            <c64-display class="home-artwork" src="artwork/ode-to-parrot.png" output="2x"
+                alt="Ode to Parrot by Mirage" inspector>
+                <div slot="caption" class="text-neutral-600 text-sm mt-4 text-center">A masterclass in working within limits, rendered live
+                    in your browser with VICE’s CRT emulation. Art by <a href="https://csdb.dk/release/?id=187021" target="_blank"
+                        rel="noopener noreferrer" class="underline hover:text-neutral-200">Lars
+                        Verhoeff (Mirage)</a>
+                </div>
+            </c64-display>
+        </div>
+    </section>
+
+    <hr class="border-neutral-800 max-w-5xl mx-6 sm:mx-auto">
+
+    <!-- Layered images -->
+    <section class="px-6 py-10 sm:py-20">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-16">C64 Layered Images</h2>
+            <div id="layered-images">
+                <p class="release-prose leading-relaxed">A growing collection of C64 pixel art in which you get to
+                    explore each artwork layer by layer to see which parts are bitmap graphics, which are hardware
+                    sprites, and how animation is composed into it.</p>
+                <p class="release-prose leading-relaxed mt-4">The <a
+                        href="https://github.com/angelday/c64-layered-images/blob/main/SPEC.md" target="_blank"
+                        rel="noopener noreferrer" class="underline hover:text-neutral-200">Layered C64 Image
+                        Format</a> is an open specification, and anyone can <a
+                        href="https://github.com/angelday/c64-layered-images/blob/main/CONTRIBUTING.md"
+                        target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-200">contribute a
+                        breakdown</a> to the <a href="https://github.com/angelday/c64-layered-images/tree/main/images"
+                        target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-200">collection
+                        on GitHub</a>.</p>
+
+                <h4 id="layered-highlights-heading" class="layered-highlights-heading">Latest from the repository</h4>
+                <p class="layered-highlights-intro">MUCSU-FLI-SUPER Tiger and Fantasy by Algorithm just joined the
+                    collection, after Electrified by The Sarge, Harbinger by Sulevi, Tee Sixty Fore! by Mikael and three
+                    scenes from Viva Las Vegas by Talent.</p>
+                <div class="layered-highlights" aria-labelledby="layered-highlights-heading">
+                    <a class="layered-highlight" href="open/?layered=tiger">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/tiger-preview.jpg" width="263" height="184"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">MUCSU-FLI-SUPER Tiger</span>
+                            <span class="layered-highlight-byline">by Algorithm</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=fantasy">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/fantasy-preview.jpg" width="263" height="184"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">MUCSU-FLI-SUPER Fantasy</span>
+                            <span class="layered-highlight-byline">by Algorithm</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=electrified">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/electrified-preview.jpg" width="360" height="272"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">Electrified</span>
+                            <span class="layered-highlight-byline">by The Sarge</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=harbinger">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/harbinger-preview.jpg" width="360" height="272"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">Harbinger</span>
+                            <span class="layered-highlight-byline">by Sulevi</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=tee-sixty-fore">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/tee-sixty-fore-preview.jpg" width="360" height="272"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">Tee Sixty Fore!</span>
+                            <span class="layered-highlight-byline">by Mikael</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=viva-las-vegas-crystal-ball">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/viva-las-vegas-crystal-ball-preview.jpg" width="383" height="293"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">Viva Las Vegas (crystal ball)</span>
+                            <span class="layered-highlight-byline">by Talent</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=viva-las-vegas-title">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/viva-las-vegas-title-preview.jpg" width="383" height="293"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">Viva Las Vegas (title)</span>
+                            <span class="layered-highlight-byline">by Talent</span>
+                        </span>
+                    </a>
+                    <a class="layered-highlight" href="open/?layered=viva-las-vegas-zoltar">
+                        <span class="layered-highlight-art">
+                            <img src="artwork/viva-las-vegas-zoltar-preview.jpg" width="383" height="293"
+                                alt="" loading="lazy" decoding="async">
+                        </span>
+                        <span class="layered-highlight-caption">
+                            <span class="layered-highlight-title">Viva Las Vegas (Zoltar)</span>
+                            <span class="layered-highlight-byline">by Talent</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The changelog, opened from the button under the download button -->
+    <dialog id="changelog-theatre" class="changelog-theatre" aria-labelledby="changelog-theatre-title">
+        <div class="changelog-theatre-header">
+            <h2 id="changelog-theatre-title">Changelog</h2>
+            <button type="button" class="changelog-theatre-close" aria-label="Close changelog">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+        <!-- The App Store release notes, verbatim, newest first. -->
+        <div class="changelog-theatre-body">
+            <article class="changelog-entry" aria-labelledby="changelog-2-3">
+                <div class="changelog-entry-meta">
+                    <h3 id="changelog-2-3" class="changelog-version">2.3</h3>
+                    <p class="changelog-date"><time datetime="2026-11-29">November 29, 2026</time></p>
+                </div>
+                <div class="changelog-notes">
+                    <p class="changelog-summary">
+                        C64 Graphics Explorer 2.3 opens images straight away, mapping their colors automatically,
+                        and brings its CRT rendering to C64GFX and CSDb in Safari.
+                    </p>
+                    <ul class="changelog-items">
+                        <li>
+                            Supported images, interlaced pairs included, now open directly with automatic color
+                            mapping. Reviewing the colors is optional.
+                        </li>
+                        <li>
+                            New optional Safari extension, C64 CRT View. Turn it on in Safari → Settings →
+                            Extensions; C64 Graphics Explorer → Settings shows whether it’s on and takes you there.
+                            Once on, C64GFX artwork and CSDb release screenshots show with the app’s CRT rendering,
+                            and Inspect in C64GE opens them in the app.
+                        </li>
+                        <li>
+                            File → Open C64GFX or CSDb URL now also opens CSDb release pages.
+                        </li>
+                        <li>
+                            Pixels mode now uses the current Colodore palette. Save Indexed PNG keeps your
+                            calibration and chip revision.
+                        </li>
+                        <li>
+                            True Aspect has moved to the calibration pill at the bottom of the window. Click the
+                            ratio beside Scale, or press <kbd>T</kbd>.
+                        </li>
+                        <li>
+                            The Loupe picks a consistent background color for multicolor cells and shows animated
+                            layers with the current calibration. The character-cell grid now stands out over both
+                            bright and dark artwork.
+                        </li>
+                        <li>
+                            Image import, color mapping and C64 display rendering now live in C64DisplayKit, a
+                            standalone library extracted from the app.
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="changelog-entry" aria-labelledby="changelog-2-2">
+                <div class="changelog-entry-meta">
+                    <h3 id="changelog-2-2" class="changelog-version">2.2</h3>
+                    <p class="changelog-date"><time datetime="2026-09-30">September 30, 2026</time></p>
+                </div>
+                <div class="changelog-notes">
+                    <p class="changelog-summary">
+                        C64 Graphics Explorer 2.2 brings web links, frame stepping and layer solo to layered
+                        artwork.
+                    </p>
+                    <ul class="changelog-items">
+                        <li>
+                            The app now handles c64ge:// links, so a web page can open an image straight in the app
+                            from the C64 Layered Images collection.
+                        </li>
+                        <li>
+                            When an animation is paused, Back and Forward buttons below the Play button move through
+                            it one frame at a time, as do <kbd>Shift+Left Arrow</kbd> and
+                            <kbd>Shift+Right Arrow</kbd>.
+                        </li>
+                        <li>
+                            Right-click a layer to solo it. Only that layer is shown, the other layers can still be
+                            switched on and off, and right-clicking it again brings back the layers you had on.
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="changelog-entry" aria-labelledby="changelog-2-1">
+                <div class="changelog-entry-meta">
+                    <h3 id="changelog-2-1" class="changelog-version">2.1</h3>
+                    <p class="changelog-date"><time datetime="2026-08-26">August 26, 2026</time></p>
+                </div>
+                <div class="changelog-notes">
+                    <p class="changelog-summary">
+                        C64 Graphics Explorer 2.1 makes layered C64 artwork easier to explore and share.
+                    </p>
+                    <ul class="changelog-items">
+                        <li>
+                            Open folders in the open Layered C64 Image Format directly from File → Open or the Dock.
+                            Layers can now animate individually, and selecting a gallery sample again restores its
+                            original layer visibility.
+                        </li>
+                        <li>
+                            The Sample Gallery has been completely refreshed. New layered samples include High on
+                            C64, My Guardian, Uncle Agnus McFungus, What Is the Matrix II, and Zombie Pirate Intro,
+                            including its original animation. Bigflower and Commodore 64 Is Always Ready now
+                            animate, while several favorites add detailed layer breakdowns.
+                        </li>
+                        <li>
+                            Review Color Indexing is simpler and more informative. It now identifies the source
+                            format, reports the number of colors in use, and preserves the original color order for
+                            both indexed and truecolor images.
+                        </li>
+                        <li>
+                            Image Details now includes toggleable used-color swatches and CSDb links when available.
+                            You can also drag artwork in the canvas and in Review Color Indexing.
+                        </li>
+                        <li>
+                            Rendered export can now save animated artwork as a looping GIF. Large-image imports stay
+                            responsive, and interlaced artwork continues to flicker naturally while fading between
+                            images.
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="changelog-entry" aria-labelledby="changelog-2-0">
+                <div class="changelog-entry-meta">
+                    <h3 id="changelog-2-0" class="changelog-version">2.0</h3>
+                    <p class="changelog-date"><time datetime="2026-08-09">August 9, 2026</time></p>
+                </div>
+                <div class="changelog-notes">
+                    <p class="changelog-summary">
+                        C64 Graphics Explorer 2.0 is now both a file converter and an authentic viewing experience.
+                    </p>
+                    <ul class="changelog-items">
+                        <li>
+                            The whole display subsystem is new, rebuilt from the ground up using Pepto’s Colodore
+                            model, the color model the scene has treated as the reference for years. The colors are
+                            built the way the VIC-II builds them, starting from the color index rather than guessing
+                            backwards from RGB.
+                        </li>
+                        <li>
+                            Measured against reference images captured from Colodore, all sixteen colors match
+                            exactly, and across a whole picture the worst single difference anywhere is 4 steps out
+                            of 255, under 1.6%. Out of the box the defaults are tuned to sit where VICE puts things,
+                            so artwork looks the way you already expect it to look in the emulator.
+                        </li>
+                        <li>
+                            2× and 3×, switched on the fly. All artwork renders at either scale, changed live with
+                            the <kbd>2</kbd> and <kbd>3</kbd> keys, sharp at rest and animated in between. 2×
+                            matches VICE’s default output. Making that switch move smoothly took a whole new virtual
+                            camera system underneath.
+                        </li>
+                        <li>
+                            Calibration that matches the monitor. The Color, Contrast and Brightness sliders follow
+                            a Commodore 1084S front panel: same order, same names, same glyphs. Everything further
+                            in lives in Advanced Display Settings: scanlines, Hanover bars, chroma subsampling,
+                            delay line.
+                        </li>
+                        <li>
+                            True Aspect. A C64 pixel is slightly taller than it is wide, at a ratio of 0.936,
+                            because of the way the VIC-II divides a PAL line. True Aspect draws artwork at that
+                            ratio, on by default and applied everywhere.
+                        </li>
+                        <li>
+                            Both VIC-II generations. Either chip revision can be selected. The second is the
+                            default; the first supports fewer levels of brightness.
+                        </li>
+                        <li>
+                            Interlaced artwork, first-party. Drop Phase A and Phase B in together and they load as
+                            one picture. Which phase owns which pixels is measured from the images themselves, and
+                            the artist’s intended picture is reconstructed from the pair and shown alongside it.
+                        </li>
+                        <li>
+                            In Display mode, interlaced artwork always vibrates, at the PAL rate the hardware swaps
+                            on. That is not the app giving up: the real machine was never able to hold those
+                            pictures still.
+                        </li>
+                        <li>
+                            Two modes. Pixels shows the raw source pixels the image is made of. Display shows how a
+                            C64 actually puts it on screen. <kbd>Space</kbd> crosses between them. The loupe works
+                            in both, including while an interlaced picture is vibrating.
+                        </li>
+                        <li>
+                            C64GFX support. Paste a c64gfx.com artwork address with <kbd>Shift+Cmd+O</kbd> and the
+                            picture opens in the app, interlaced artwork included, as a real pair. Or press
+                            <kbd>Cmd+R</kbd> and get a random popular one from C64GFX.
+                        </li>
+                        <li>
+                            Opening an image starts by checking whether it already carries the canonical C64
+                            palette. If it does, it loads straight in.
+                        </li>
+                        <li>
+                            Everything else gets the import review, which now has a dialog of its own. It opens
+                            showing the Remapped colors. Press <kbd>Space</kbd> to flip to Original and compare.
+                            Swatches can be dragged to a different index if the automatic choice was mistaken.
+                        </li>
+                        <li>
+                            Save it as an indexed image and you get a true 16-color PNG in canonical C64 order,
+                            which reads straight back in without a second indexing review. Save it as a rendered
+                            image and you get the CRT view exactly as it sits on screen: current mode, scale,
+                            calibration, True Aspect, chip revision.
+                        </li>
+                        <li>
+                            Interlaced artwork exports too, and you choose what it should mean: either a blended
+                            PNG, the picture your eye actually mixes the two phases into, or an animated GIF, the
+                            flickering performance itself.
+                        </li>
+                        <li>
+                            It is now possible to export a True Aspect nearest-neighbor image, or a first-revision
+                            VIC-II picture at 2× or 3× with or without CRT rendering. Set up the view you want and
+                            hit Save.
+                        </li>
+                        <li>
+                            Layers export the same way: build any combination of layers and save it as an animated
+                            GIF, if the artwork is interlaced, or as a rendered 2× or 3× PNG.
+                        </li>
+                        <li>
+                            The Layered C64 Image Format is published as an open specification at
+                            <a href="https://github.com/angelday/c64-layered-images" target="_blank" rel="noopener noreferrer">github.com/angelday/c64-layered-images</a>,
+                            alongside a growing collection of layered artwork. Make your own layered artwork and
+                            view it in the app.
+                        </li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </dialog>
+
+    <hr class="border-neutral-800 max-w-5xl mx-6 sm:mx-auto">
+
+    <!-- Manifesto -->
+    <section id="manifesto" class="px-6 py-10 sm:py-20">
+        <div class="max-w-2xl mx-auto">
+
+            <p class="text-neutral-400 leading-relaxed mb-6">There is an inherent beauty in the pixel graphics of the
+                Commodore 64.</p>
+            <p class="text-neutral-400 leading-relaxed mb-6">The original, somewhat washed-out color set emerged from a
+                small team working on the VIC chip: with direct control over hue, saturation, and luminance, the colors
+                were chosen largely by instinct.</p>
+            <p class="text-neutral-400 leading-relaxed mb-6">These colors, combined with the strict limitations on how
+                they could be used gave rise to an entire era of artists who hadn’t stopped in the early ’90s when the
+                Commodore 64 begun to fade.</p>
+            <p class="text-neutral-400 leading-relaxed mb-6">These limits became a new norm, a canonical part of life
+                for those who grew up with this 8-bit platform producing not only pixel art, but code and music.</p>
+            <img src="balloon.png" width="45" height="63" id="balloon" class="relative z-50 mt-10"
+                style="image-rendering: pixelated; transition: transform 5s linear; cursor: pointer;">
+        </div>
+    </section>
+
+
+    <hr class="border-neutral-800 max-w-5xl mx-6 sm:mx-auto">
+
+    <!-- Features -->
+    <section class="px-6 py-10 sm:py-20">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-16">C64 Graphics Explorer Features</h2>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Open artwork -->
+                <div class="bg-[#33358a] rounded-2xl p-6 space-y-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <img src="gallery.svg" alt="" class="w-[30px] h-[30px] opacity-80" aria-hidden="true">
+                    </div>
+                    <h3 class="font-semibold text-lg">Gallery, Files &amp; C64GFX</h3>
+                    <p class="text-neutral-200 text-sm leading-relaxed">
+                        Start with a refreshed built-in gallery of layered works, detailed breakdowns, and original
+                        animations. Open your own images or <a href="https://github.com/angelday/c64-layered-images"
+                            target="_blank" rel="noopener noreferrer" class="underline hover:text-neutral-200">Layered
+                            C64 Image Format folders</a>, or paste an artwork link from
+                        <a href="https://c64gfx.com" target="_blank" rel="noopener noreferrer"
+                            class="underline hover:text-neutral-200">c64gfx.com</a>.
+                    </p>
+
+                </div>
+
+                <!-- Display rendering -->
+                <div class="bg-[#7a4797] rounded-2xl p-6 space-y-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <img src="display.svg" alt="" class="w-[30px] h-[30px] opacity-80" aria-hidden="true">
+                    </div>
+                    <h3 class="font-semibold text-lg">Authentic C64 Display</h3>
+                    <p class="text-neutral-200 text-sm leading-relaxed">
+                        A rebuilt display pipeline based on Pepto’s <a href="https://www.colodore.com" target="_blank"
+                            rel="noopener noreferrer" class="underline hover:text-neutral-200">Colodore</a>
+                        model renders from the original color indices. Switch live between 2× and 3×, use True Aspect,
+                        choose either VIC-II revision, and tune the display like a Commodore 1084S.
+                    </p>
+                </div>
+
+                <!-- Inspection tools -->
+                <div class="bg-[#d3d379] rounded-2xl p-6 space-y-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <img src="loupe.svg" alt="" class="w-[30px] h-[30px] opacity-80" aria-hidden="true">
+                    </div>
+                    <h3 class="font-semibold text-neutral-800 text-lg">Loupe, Grid &amp; Details</h3>
+                    <p class="text-neutral-800 text-sm leading-relaxed">
+                        Inspect the source pixels and exact color indices inside every 8×8 character cell. The loupe
+                        works in both viewing modes, even while interlaced artwork is moving. Drag large artwork in the
+                        canvas, align the grid to bordered images, and check used-color swatches and CSDb links in Image
+                        Details.
+                    </p>
+                </div>
+
+                <!-- Viewing modes -->
+                <div class="bg-[#b2e298] rounded-2xl p-6 space-y-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <img src="mode_select.svg" alt="" class="w-[30px] h-[30px] opacity-80" aria-hidden="true">
+                    </div>
+                    <h3 class="font-semibold text-neutral-800 text-lg">Pixels &amp; Display</h3>
+                    <p class="text-neutral-800 text-sm leading-relaxed">
+                        Pixels shows the clean picture the artist intended; Display shows what C64 hardware could
+                        actually put on screen. Cross between them with <kbd>Space</kbd> and see interlaced artwork
+                        alternate at
+                        the original PAL rate.
+                    </p>
+                </div>
+
+                <!-- Import and remapping -->
+                <div class="bg-[#6c9751] rounded-2xl p-6 space-y-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <img src="palette.svg" alt="" class="w-[30px] h-[30px] opacity-80" aria-hidden="true">
+                    </div>
+                    <h3 class="font-semibold text-lg">Smart Import &amp; Remapping</h3>
+                    <p class="text-neutral-200 text-sm leading-relaxed">
+                        Canonical C64 images open directly. Other artwork gets a visual review that identifies its
+                        source
+                        format and color count, maps it to the 16-color palette, and lets you drag corrections. It also
+                        identifies Hires, Multicolor, or Hires Multicolor artwork.
+                    </p>
+
+                </div>
+
+                <!-- Export -->
+                <div class="bg-[#544f51] rounded-2xl p-6 space-y-3 transition-all duration-300 hover:scale-105">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2">
+                        <img src="export.svg" alt="" class="w-[30px] h-[30px] invert opacity-80" aria-hidden="true">
+                    </div>
+                    <h3 class="font-semibold text-neutral-200 text-lg">Export What You See</h3>
+                    <p class="text-neutral-200 text-sm leading-relaxed">
+                        Save a canonical indexed PNG or the rendered view with its current scale, aspect, calibration,
+                        chip revision, and visible layers. Animated and interlaced artwork can become a looping GIF;
+                        an interlaced still becomes a blended PNG.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <hr class="border-neutral-800 max-w-5xl mx-6 sm:mx-auto">
+
+    <!-- Aseprite plugin -->
+    <section id="aseprite-plugin" class="px-6 py-10 sm:py-20">
+        <div class="max-w-5xl mx-auto">
+            <div class="aseprite-plugin-intro max-w-2xl mx-auto text-center">
+                <h2 class="text-2xl sm:text-3xl font-bold">C64 CRT Monitor for Aseprite</h2>
+                <p class="text-neutral-400 text-lg leading-relaxed">
+                    Bring C64 Graphics Explorer’s authentic CRT emulation into Aseprite. Preview your active
+                    frame as a Commodore monitor would show it, tune the display live, and export the rendered result.
+                </p>
+                <a href="https://angelday.itch.io/commodore-64-crt-monitor" target="_blank" rel="noopener noreferrer"
+                    class="aseprite-plugin-cta download-button inline-flex items-center justify-center gap-2 bg-white text-neutral-900 px-6 py-3 rounded-full font-semibold hover:bg-neutral-200 transition-colors">
+                    <img src="itchio-textless-black.svg" alt="" class="w-5 h-5" aria-hidden="true">
+                    Get C64 CRT Monitor on itch.io
+                </a>
+                <p class="text-sm text-neutral-500">Requires macOS 15 or later</p>
+            </div>
+        </div>
+
+        <div class="aseprite-carousel" role="region" aria-label="C64 CRT Monitor for Aseprite screenshots">
+            <figure class="aseprite-slide">
+                <img src="ase/aseprite-c64-crt-monitor-01.jpg"
+                    alt="C64 CRT Monitor preview with its calibration options open in Aseprite" loading="lazy">
+            </figure>
+            <figure class="aseprite-slide">
+                <img src="ase/aseprite-c64-crt-monitor-02.jpg"
+                    alt="Aseprite canvas alongside the C64 CRT Monitor preview" loading="lazy">
+            </figure>
+            <figure class="aseprite-slide">
+                <img src="ase/aseprite-c64-crt-monitor-03.jpg"
+                    alt="C64 CRT Monitor preview and options for a surfing artwork" loading="lazy">
+            </figure>
+            <figure class="aseprite-slide">
+                <img src="ase/aseprite-c64-crt-monitor-04.jpg"
+                    alt="C64 CRT Monitor preview beside an Aseprite artwork with an original palette" loading="lazy">
+            </figure>
+        </div>
+    </section>
+
+    <hr class="border-neutral-800 max-w-5xl mx-6 sm:mx-auto">
+
+    <!-- Contact -->
+    <section class="px-6 pt-10 sm:pt-20 pb-10">
+        <div class="max-w-2xl mx-auto bg-neutral-900 rounded-2xl px-8 py-10 text-center">
+            <div class="flex justify-center mb-6">
+                <img src="mail.svg" alt="" class="w-12 h-12 invert opacity-70" aria-hidden="true">
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6">Contact support</h2>
+            <p class="text-neutral-400 mt-12 mb-6">
+                If you have questions about this app or need support, <a href="#"
+                    data-link-token="fhPPt2JKAaQ06NmTdiQDcAOm9JdSMXlRAPq6nFGSfi0Ax6As2IR2"
+                    class="text-neutral-200 underline hover:text-white transition-colors">send an email</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="px-6 pb-10">
+        <div class="max-w-2xl mx-auto bg-neutral-900 rounded-2xl px-8 py-10 text-center">
+            <div class="flex justify-center mb-6">
+                <img src="privacy.svg" alt="" class="w-12 h-12 invert opacity-70" aria-hidden="true">
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6">Privacy Policy</h2>
+            <p class="text-neutral-400 mt-12 mb-6">
+                We don’t collect any data. Your images stay on your Mac. <a href="privacy.html"
+                    class="text-neutral-200 underline hover:text-white transition-colors">Read the full policy</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="px-6 pt-10 pb-20">
+        <div class="max-w-5xl mx-auto text-center text-neutral-500 text-sm">
+            <p class="mb-2">
+                By <a href="https://jozsefschaffer.com/" target="_blank" rel="noopener noreferrer"
+                    class="footer-credit-link">József Schaffer</a>
+            </p>
+            <p>Website last updated: <time datetime="2026-12">2026 Dec</time></p>
+
+        </div>
+    </footer>
+
+    <script>
+        // C64 Palette (RGB values)
+        const c64Palette = [
+            [0x04, 0x01, 0x01],  // 00 black
+            [0x33, 0x35, 0x8a],  // 01 blue
+            [0x56, 0x41, 0x01],  // 02 brown
+            [0x76, 0x3d, 0x4b],  // 03 red
+            [0x54, 0x4f, 0x51],  // 04 dark gray
+            [0x7a, 0x47, 0x97],  // 05 purple
+            [0x82, 0x56, 0x38],  // 06 orange
+            [0x79, 0x74, 0x76],  // 07 gray
+            [0x6e, 0x71, 0xc4],  // 08 light blue
+            [0xaa, 0x70, 0x7c],  // 09 light red
+            [0x6c, 0x97, 0x51],  // 0a green
+            [0xac, 0xa7, 0xa9],  // 0b light gray
+            [0x8e, 0xb5, 0xac],  // 0c cyan
+            [0xd3, 0xd3, 0x79],  // 0d yellow
+            [0xb2, 0xe2, 0x98],  // 0e light green
+            [0xfd, 0xfd, 0xfc],  // 0f white
+        ];
+
+        const colorRamp = [2, 2, 3, 3, 5, 5, 7, 7, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 14, 14, 7, 7, 5, 5, 3, 3, 2, 2];
+
+        const whatsNewColorRamp = [
+            2, 2, 3, 3, 5, 5, 7, 7, 14, 14, 15, 15,
+            15, 15, 14, 14, 7, 7, 5, 5, 3, 3, 2, 2,
+        ];
+
+        let rampOffset = 0;
+
+        function getRampColor(index) {
+            const rampIndex = (index + rampOffset) % colorRamp.length;
+            const paletteIndex = colorRamp[rampIndex];
+            const color = c64Palette[paletteIndex];
+            return `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+        }
+
+        function getWhatsNewRampColor(index) {
+            const rampIndex = (index + rampOffset) % whatsNewColorRamp.length;
+            const paletteIndex = whatsNewColorRamp[rampIndex];
+            const color = c64Palette[paletteIndex];
+            return `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+        }
+
+        function updateColors(spans, buttons) {
+            spans.forEach((span, i) => {
+                span.style.color = getRampColor(i);
+            });
+            buttons.forEach((button) => {
+                button.style.backgroundColor = button.matches(':hover')
+                    ? getWhatsNewRampColor(0)
+                    : '';
+            });
+            rampOffset++;
+            setTimeout(() => updateColors(spans, buttons), 40);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const h1 = document.querySelector('h1');
+            const text = h1.textContent.trim();
+
+            // One span per letter, for the color ramp and the sine wave. Each
+            // word holds together, so the title still wraps only between
+            // words, and screen readers get the name whole.
+            h1.setAttribute('aria-label', text);
+            h1.innerHTML = text.split(' ').map(word => {
+                const letters = word.split('').map(char => `<span class="title-letter">${char}</span>`).join('');
+                return `<span class="title-word" aria-hidden="true">${letters}</span>`;
+            }).join(' ');
+
+            const spans = h1.querySelectorAll('.title-letter');
+            const buttons = document.querySelectorAll('.download-button');
+            updateColors(spans, buttons);
+
+            // The demoscene sine scroller's wave: each letter rides it as it
+            // travels along the name, and sways sideways on a second, slower
+            // wave, so together they trace a Lissajous figure rather than a
+            // line. Still for readers who ask for less motion.
+            const titleMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const waveHeight = 0.14; // em
+            const waveSpeed = 4; // radians a second
+            const waveStep = 0.5; // radians from one letter to the next
+            const swayWidth = 0.1; // em
+            const swaySpeed = 2.6; // radians a second
+            const swayStep = 0.3; // radians from one letter to the next
+            function wave(time) {
+                if (titleMotion.matches) {
+                    spans.forEach((span) => {
+                        span.style.transform = '';
+                    });
+                    return;
+                }
+                const seconds = time / 1000;
+                spans.forEach((span, i) => {
+                    const lift = Math.sin(seconds * waveSpeed - i * waveStep) * waveHeight;
+                    const sway = Math.cos(seconds * swaySpeed - i * swayStep) * swayWidth;
+                    span.style.transform = `translate(${sway.toFixed(3)}em, ${lift.toFixed(3)}em)`;
+                });
+                requestAnimationFrame(wave);
+            }
+            requestAnimationFrame(wave);
+            titleMotion.addEventListener('change', () => requestAnimationFrame(wave));
+
+            const asepriteCarousel = document.querySelector('.aseprite-carousel');
+            if (asepriteCarousel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const slides = Array.from(asepriteCarousel.children);
+                slides.forEach((slide) => {
+                    const duplicate = slide.cloneNode(true);
+                    duplicate.setAttribute('aria-hidden', 'true');
+                    asepriteCarousel.appendChild(duplicate);
+                });
+
+                let lastCarouselFrame = null;
+                const loopWidth = asepriteCarousel.children[slides.length].offsetLeft - slides[0].offsetLeft;
+                let carouselPosition = 0;
+
+                const scrollCarousel = (timestamp) => {
+                    if (lastCarouselFrame !== null) {
+                        carouselPosition += (timestamp - lastCarouselFrame) * 0.05;
+                        if (carouselPosition >= loopWidth) {
+                            carouselPosition -= loopWidth;
+                        }
+                        asepriteCarousel.scrollLeft = carouselPosition;
+                    }
+                    lastCarouselFrame = timestamp;
+                    requestAnimationFrame(scrollCarousel);
+                };
+                requestAnimationFrame(scrollCarousel);
+            }
+
+            // Balloon game - timer and scoring
+            const balloon = document.getElementById('balloon');
+            let timerInterval = null;
+            let startTime = null;
+            let gameStarted = false;
+            let gameOver = false;
+            let resetAnimationTimeout = null;
+
+            // Create timer display
+            const timer = document.createElement('div');
+            timer.className = 'fixed bottom-5 right-5 text-2xl font-bold font-mono hidden z-[9999]';
+            document.body.appendChild(timer);
+
+            function resetBalloonGame() {
+                clearInterval(timerInterval);
+                clearTimeout(resetAnimationTimeout);
+                timerInterval = null;
+                startTime = null;
+                gameStarted = false;
+                gameOver = false;
+
+                timer.style.display = 'none';
+                timer.style.visibility = 'visible';
+                timer.style.transform = '';
+                timer.style.transition = '';
+                timer.textContent = '';
+
+                balloon.style.transition = 'none';
+                balloon.style.opacity = '0';
+                balloon.style.transform = 'scale(0.5)';
+                balloon.style.pointerEvents = 'none';
+                void balloon.offsetWidth;
+                balloon.style.transition = 'opacity 1000ms ease-out, transform 1000ms ease-out';
+
+                requestAnimationFrame(() => {
+                    balloon.style.opacity = '1';
+                    balloon.style.transform = 'scale(1)';
+                });
+
+                resetAnimationTimeout = setTimeout(() => {
+                    balloon.style.transition = 'transform 5s linear';
+                    balloon.style.opacity = '';
+                    balloon.style.transform = 'none';
+                    balloon.style.pointerEvents = '';
+                    resetAnimationTimeout = null;
+                }, 1000);
+            }
+
+            function updateTimer() {
+                const elapsed = (Date.now() - startTime) / 1000;
+                timer.textContent = elapsed.toFixed(1) + 's';
+                // Use C64 white from palette for timer color
+                const c64White = c64Palette[15];
+                timer.style.color = `rgb(${c64White[0]}, ${c64White[1]}, ${c64White[2]})`;
+            }
+
+            function animateTimerToCenter() {
+                const overlay = document.createElement('div');
+                overlay.className = 'score-overlay-backdrop fixed inset-0 bg-black z-[9998]';
+                overlay.style.opacity = '0';
+                overlay.style.transition = 'opacity 0.8s ease-in-out';
+                document.body.appendChild(overlay);
+                requestAnimationFrame(() => { overlay.style.opacity = '0.8'; });
+
+                // "Your score was:" label — fixed above center
+                const label = document.createElement('div');
+                label.textContent = 'Your score was:';
+                label.className = 'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-[80px] text-lg font-mono text-neutral-100 whitespace-nowrap transition-opacity duration-500 ease-in-out z-[9999]';
+                label.style.opacity = '0';
+                document.body.appendChild(label);
+
+                // Buttons — fixed below center
+                const buttons = document.createElement('div');
+                buttons.className = 'fixed left-1/2 top-1/2 -translate-x-1/2 translate-y-[70px] lg:translate-y-[60px] z-[9999] flex flex-col lg:flex-row gap-4 w-[88vw] max-w-[320px] lg:w-auto lg:max-w-none items-center justify-center transition-opacity duration-700 ease-in-out';
+                buttons.style.opacity = '0';
+                document.body.appendChild(buttons);
+
+                let revealStarted = false;
+                let blinkInterval = null;
+                let revealTimeout = null;
+
+                const closeBtn = document.createElement('button');
+                closeBtn.textContent = 'Close';
+                closeBtn.className = 'inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold text-white bg-black/50 border border-white/70 hover:bg-black/90 hover:border-white/50 hover:text-neutral-400 transition-colors w-full lg:w-auto';
+
+                function closeScoreOverlay() {
+                    revealStarted = true;
+                    clearInterval(blinkInterval);
+                    clearTimeout(revealTimeout);
+                    overlay.remove();
+                    label.remove();
+                    buttons.remove();
+                    resetBalloonGame();
+                    document.removeEventListener('keydown', closeOnEscape);
+                }
+
+                function closeOnEscape(event) {
+                    if (event.key === 'Escape') {
+                        closeScoreOverlay();
+                    }
+                }
+
+                closeBtn.addEventListener('click', closeScoreOverlay);
+                document.addEventListener('keydown', closeOnEscape);
+                buttons.appendChild(closeBtn);
+
+                const familiarBtn = document.createElement('a');
+                familiarBtn.textContent = 'This balloon looks familiar...';
+                familiarBtn.href = 'remember.html';
+                familiarBtn.className = 'inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold bg-white text-neutral-900 border border-white hover:bg-neutral-300 hover:border-neutral-300 transition-colors no-underline w-full lg:w-auto';
+                buttons.appendChild(familiarBtn);
+
+                // Fly the original timer to center
+                const rect = timer.getBoundingClientRect();
+                const dx = (window.innerWidth / 2) - (rect.left + rect.width / 2);
+                const dy = (window.innerHeight / 2) - (rect.top + rect.height / 2);
+                const revealScoreUI = () => {
+                    if (revealStarted) return;
+                    revealStarted = true;
+                    timer.style.transition = 'none';
+                    label.style.opacity = '1';
+
+                    let blinks = 0;
+                    blinkInterval = setInterval(() => {
+                        timer.style.visibility = timer.style.visibility === 'hidden' ? 'visible' : 'hidden';
+                        blinks++;
+                        if (blinks >= 10) {
+                            clearInterval(blinkInterval);
+                            timer.style.visibility = 'visible';
+                            requestAnimationFrame(() => { buttons.style.opacity = '1'; });
+                        }
+                    }, 300);
+                };
+
+                timer.addEventListener('transitionend', (event) => {
+                    if (event.propertyName === 'transform') {
+                        revealScoreUI();
+                    }
+                }, { once: true });
+
+                // Fallback for browsers where transitionend may not fire reliably.
+                revealTimeout = setTimeout(revealScoreUI, 950);
+
+                timer.style.transition = 'transform 0.8s ease-in-out';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        timer.style.transform = `translate(${dx}px, ${dy}px) scale(2)`;
+                    });
+                });
+            }
+
+            function checkBalloonExit() {
+                const rect = balloon.getBoundingClientRect();
+                const isOffScreen = rect.right < 0 || rect.left > window.innerWidth ||
+                    rect.bottom < 0 || rect.top > window.innerHeight;
+                if (isOffScreen && !gameOver) {
+                    gameOver = true;
+                    clearInterval(timerInterval);
+                    animateTimerToCenter();
+                }
+            }
+
+            balloon.addEventListener('mouseenter', () => {
+                const angle = Math.random() * 2 * Math.PI;
+                const distance = 150;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                balloon.style.transform = `translate(${x}vw, ${y}vh)`;
+
+                // Start timer on first hover
+                if (!gameStarted) {
+                    gameStarted = true;
+                    startTime = Date.now();
+                    timer.style.display = 'block';
+                    timerInterval = setInterval(() => {
+                        updateTimer();
+                        checkBalloonExit();
+                    }, 100);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

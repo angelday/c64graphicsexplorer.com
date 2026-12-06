@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commodore 64 artwork — C64 Graphics Explorer</title>
+    <link rel="icon" type="image/png" href="../favico.png">
+    <!-- What iMessage and others show beside a link preview that has no image. -->
+    <link rel="apple-touch-icon" href="../favico.png">
+    <meta name="description"
+        content="Commodore 64 artwork with the authentic CRT emulation of VICE, rendered live in your browser. Explore it pixel by pixel in C64 Graphics Explorer.">
+    <!-- One page serves every artwork link, so there is nothing here worth indexing on its own. -->
+    <meta name="robots" content="noindex">
+    <!-- Link previews read this page as served, without running open.js, and
+         every ?c64gfx=, ?csdb= and ?layered= link is served this same file, so
+         the card is the same for every artwork. It has no image, and no og:url,
+         which previews take as the page's address and would send every link to
+         /open/ without its artwork. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="C64 Graphics Explorer">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Commodore 64 artwork — C64 Graphics Explorer">
+    <meta property="og:description"
+        content="Commodore 64 artwork with the authentic CRT emulation of VICE, rendered live in your browser. Explore it pixel by pixel in C64 Graphics Explorer.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Commodore 64 artwork — C64 Graphics Explorer">
+    <meta name="twitter:description"
+        content="Commodore 64 artwork with the authentic CRT emulation of VICE, rendered live in your browser. Explore it pixel by pixel in C64 Graphics Explorer.">
+    <link rel="stylesheet" href="../styles.css?v=20261206-1">
+    <script type="module" src="open.js?v=20261204-19"></script>
+    <noscript>
+        <style>
+            .open-screen,
+            .open-caption {
+                display: none;
+            }
+        </style>
+    </noscript>
+</head>
+
+<!-- Dark gray rather than black, so an artwork's black border shows against the page. -->
+<body class="bg-neutral-900 text-neutral-100 font-sans antialiased">
+
+    <!--
+        Links into the app from places that only accept https links, such as
+        Substack posts:
+
+          /open/?c64gfx=144704                   a C64GFX artwork
+          /open/?csdb=266297                     a CSDb release
+          /open/?layered=viva-las-vegas-zoltar   a layered image
+
+        open.js reads the link, shows the artwork, and puts the c64ge:// link
+        behind the Explore button.
+    -->
+
+    <main class="open">
+        <fieldset class="open-views" id="open-views" hidden disabled>
+            <legend>Image rendering</legend>
+            <label>
+                <input type="radio" name="image-view" value="original" disabled>
+                <span id="open-original-label">Original</span>
+            </label>
+            <label>
+                <input type="radio" name="image-view" value="vice" checked>
+                <span>CRT emulation</span>
+            </label>
+        </fieldset>
+        <!-- Space for the artwork and its caption from the first paint; open.js
+             sizes the placeholder and replaces it. -->
+        <div class="open-screen" id="open-screen">
+            <div class="open-placeholder" aria-hidden="true">Loading…</div>
+        </div>
+        <div class="open-caption" id="open-caption">
+            <p class="open-caption-title" id="open-caption-title"></p>
+            <p class="open-caption-byline" id="open-caption-byline"></p>
+        </div>
+        <p class="open-message" id="open-message" hidden></p>
+
+        <div class="open-actions">
+            <div class="open-buttons">
+                <a class="open-app" id="open-app" href="../index.html" hidden>Explore in C64 Graphics Explorer app <span aria-hidden="true">↗</span></a>
+                <a class="open-github" id="open-github" href="https://github.com/angelday/c64-layered-images"
+                    target="_blank" rel="noopener noreferrer" hidden>Open layered image on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-6 pt-10 pb-20">
+        <div class="max-w-5xl mx-auto text-center text-neutral-400 text-sm">
+            <p class="open-notice">
+                Artwork remains the property of its authors and rights holders, shown in good faith for preservation,
+                study and appreciation.
+                <span id="open-credit" hidden></span>
+                <span id="open-vice-credit" hidden>CRT emulation ported from
+                    <a href="https://vice-emu.sourceforge.io/" target="_blank" rel="noopener noreferrer">VICE 3.10</a>
+                    to a web component, rendered with WebGL.</span>
+            </p>
+            <p class="open-home-line">
+                <a class="open-home" href="../index.html">Visit c64graphicsexplorer.com</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
